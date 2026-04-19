@@ -1,0 +1,108 @@
+server {
+    listen 8080;
+    server_name simple;
+    host 127.0.0.1;
+    root ./www;
+    index index.html index.htm index1.html;
+    
+    location / {
+        root ./www/;
+        allow_methods GET;
+    }
+    location /main/cgi-bin/ {
+        cgi_ext .py /usr/bin/python3 .php /usr/bin/php .sh /bin/bash;
+        allow_methods GET POST;
+    }
+    
+    location /alias {
+		alias ./www/banane/
+		index banane.html
+	}
+
+	location /redirection {
+		return 301 https://www.youtube.com;
+	}
+
+	location /list {
+		autoindex on
+		root ./www
+	}
+
+    location /upload {
+        root ./www
+        allow_methods GET POST DELETE;
+    }
+
+    location /delete {
+        root ./www
+        allow_methods GET DELETE;
+    }
+    
+    error_page 404 /main/customErrorPages/404.html;
+    error_page 403 /main/customErrorPages/403.html;
+}
+
+server {
+    listen 1234;
+    host 127.0.0.1;
+    server_name localhost;
+    root ./www;
+    index index.html index.htm;
+    client_max_body_size 10485760;
+    
+    location / {
+        allow_methods GET POST DELETE;
+        autoindex off;
+        cgi_ext .py .php;
+
+        }
+    
+    location /upload {
+        root ./www;
+        alias /var/pew/pew;
+        allow_methods GET POST DELETE;
+        autoindex on;
+    }
+    
+    # CGI directory
+    location /cgi {
+        allow_methods GET POST;
+        cgi_ext .py .php .pl;
+    }
+
+    error_page 404 /main/customErrorPages/404.html;
+    error_page 403 /main/customErrorPages/403.html;
+    error_page 500 /500.html;
+    # Error pages
+}
+
+server {
+    listen 4567;
+    host 127.0.0.1;
+    server_name pew.localhost;
+    root ./www;
+    index index.php;
+    client_max_body_size 10;
+
+    location / {
+        allow_methods GET POST;
+        autoindex off;
+    }
+    
+    location /data {
+        allow_methods GET;
+        autoindex on;
+    }
+}
+
+server 
+{
+    listen 1023;
+    host 127.0.0.1;
+    server_name testt;
+    
+    location / {
+        root ./www/;
+        allow_methods GET;
+    }
+}
